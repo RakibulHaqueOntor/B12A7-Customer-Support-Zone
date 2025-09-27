@@ -1,5 +1,5 @@
 import React from 'react';
-import cardCalander from "../../assets/ri_calendar-line.png"
+import cardCalander from "../assets/ri_calendar-line.png"
 
 
 
