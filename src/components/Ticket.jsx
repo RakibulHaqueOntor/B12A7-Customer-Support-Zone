@@ -21,7 +21,7 @@ const Ticket = ({ AddTask, tickets}) => {
                             <div className=" text-[12px] md:text-[9px] lg:text-sm flex justify-between items-center">
                             <div className='flex gap-2 items-center text-[#F83044]'>
                                 <span className=' text-[#627382]'>#<span className='card-id'>{ticket.id}</span></span>
-                                <span className={`card-priority uppercase ${ticket.priority === "High"? "text-error": ticket.priority === "Medium"? "text-warning": ticket.priority === "Low"? "text-success": ""}`}>{ticket.priority}</span>
+                                <span className={`card-priority uppercase ${ticket.priority === "HIGH PRIORITY"? "text-error": ticket.priority === "MEDIUM PRIORITY"? "text-warning": ticket.priority === "LOW PRIORITY"? "text-success": ""}`}>{ticket.priority}</span>
                             </div>
                             <div className='flex gap-2 items-center' >
                                 <span className='customer text-[#627382]'>{ticket.customer}</span>

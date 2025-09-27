@@ -12,7 +12,7 @@ const Navbar = () => {
                     </div>
                     <ul
                         tabIndex={0}
-                        className=" menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow  ">
+                        className=" menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow">
                     <li><a>Home</a></li>
                     <li><a>FAQ</a></li>
                     <li><a>Changelog</a></li>
@@ -22,17 +22,17 @@ const Navbar = () => {
                     <li><a className='btn-gradient text-white'><span>+</span> New Ticket</a></li>
                     </ul>
                     </div>
-                    <a href='#' className="font-bold ">CS — Ticket System</a>
+                    <a href='#' className="font-bold text-2xl ">CS — Ticket System</a>
                 </div>
                 <div className="navbar-end hidden lg:flex">
-                    <ul className="menu menu-horizontal px-0.5">
+                    <ul className="menu menu-horizontal px-0.5 textarea-lg">
                     <li><a>Home</a></li>
                     <li><a>FAQ</a></li>
                     <li><a>Changelog</a></li>
                     <li><a>Blog</a></li>
                     <li><a>Download</a></li>
                     <li><a>Contact</a></li>
-                    <li><a className='btn-gradient text-white'><span>+</span> New Ticket</a></li>
+                    <li><a className='btn-gradient text-white max-w-36 text-center py-1.5'><span>+</span> New Ticket</a></li>
                     </ul>
                 </div>
                 </div>

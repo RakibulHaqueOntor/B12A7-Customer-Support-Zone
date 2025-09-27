@@ -33,14 +33,14 @@ function App() {
 
   const AddTask = (ticket) => {
     setTasks((prev) => [...prev, ticket]);
-    toast(`Added "${ticket.title}" to Task Status!!`);
+    toast.success(`In Progress`);
     setTickets((prev) => prev.filter((t) => t.id !== ticket.id));
 
   };
   const completeTask = (completedTask) => {
     setTasks((prev) => prev.filter((t) => t.id !== completedTask.id));
      setResolved((prev) => [...prev, completedTask]); 
-    toast.success(`Completed "${completedTask.title}"👏!`);
+    toast.success(`Completed`);
   };
 
 
