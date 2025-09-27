@@ -4,9 +4,9 @@ import { useState, useEffect} from 'react'
 import '@fortawesome/fontawesome-free/css/all.min.css';
 
 import './App.css'
-import Footer from './components/footer/Footer'
+import Footer from './components/Footer'
 import Hero from './components/hero/Hero'
-import MainSection from './components/mainSection/MainSection'
+import MainSection from './components/MainSection'
 import Navbar from './components/Navbar'
 import { ToastContainer, toast } from 'react-toastify';
 

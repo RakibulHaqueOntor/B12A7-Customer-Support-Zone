@@ -1,5 +1,5 @@
 import React, { Suspense } from 'react';
-import Container from '../container/Container';
+import Container from './Container';
 import CustomerTickets from './CustomerTickets';
 import TaskStatus from './TaskStatus';
 
