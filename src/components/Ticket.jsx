@@ -1,20 +1,14 @@
 import React from 'react';
-import cardCalander from "../assets/ri_calendar-line.png"
+import cardCalander from "../assets/calender.png"
 
-
-
-
-
-const TicketCard = ({ onAddTask, tickets}) => {
-
-
+const Ticket = ({ AddTask, tickets}) => {
     return (
         tickets.map(ticket => 
 
                     <div 
                     key={ticket.id}
                     onClick={() => {
-                        onAddTask (ticket)
+                        AddTask (ticket)
                     }}
                     className="card bg-base-100 col-span-12 md:col-span-6">
                         <div className="card-body">
@@ -44,4 +38,4 @@ const TicketCard = ({ onAddTask, tickets}) => {
     );
 };
 
-export default TicketCard;
+export default Ticket;

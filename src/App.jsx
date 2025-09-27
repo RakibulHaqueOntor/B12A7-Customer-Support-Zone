@@ -1,12 +1,10 @@
-
-//  import { useState } from 'react'
 import { useState, useEffect} from 'react'
 import '@fortawesome/fontawesome-free/css/all.min.css';
 
 import './App.css'
 import Footer from './components/Footer'
-import Hero from './components/Hero'
-import MainSection from './components/MainSection'
+import Banner from './components/Banner'
+import MSection from './components/MSection'
 import Navbar from './components/Navbar'
 import { ToastContainer, toast } from 'react-toastify';
 
@@ -23,31 +21,26 @@ const fetchTicket = async () => {
 function App() {
 
 
-  const [tickets, setTickets] = useState([]); // All available tickets
+  const [tickets, setTickets] = useState([]);
     // console.log(tickets)
-  const [tasks, setTasks] = useState([]);     // Selected tasks
-  const [resolvedTasks, setResolvedTasks] = useState([]); 
+  const [tasks, setTasks] = useState([]);
+  const [resolved, setResolved] = useState([]); 
 
 
   useEffect(() => {
     fetchTicket().then((data) => setTickets(data));
   }, []);
 
-
-  // function to add task
-  const onAddTask = (ticket) => {
+  const AddTask = (ticket) => {
     setTasks((prev) => [...prev, ticket]);
     toast(`Added "${ticket.title}" to Task Status!!`);
     setTickets((prev) => prev.filter((t) => t.id !== ticket.id));
 
   };
-  // Complete task (remove from tickets + tasks)
-  const onCompleteTask = (completedTask) => {
+  const completeTask = (completedTask) => {
     setTasks((prev) => prev.filter((t) => t.id !== completedTask.id));
-    // setTickets((prev) => prev.filter((t) => t.id !== completedTask.id));
-     setResolvedTasks((prev) => [...prev, completedTask]); // add to resolved
+     setResolved((prev) => [...prev, completedTask]); 
     toast.success(`Completed "${completedTask.title}"👏!`);
-    // console.log(completedTask)
   };
 
 
@@ -59,12 +52,12 @@ function App() {
         </nav>
 
           <section className='bg-[#F5F5F5]'>
-          <Hero tasks={tasks} resolvedTasks={resolvedTasks}></Hero>
+          <Banner tasks={tasks} resolved={resolved}></Banner>
           </section>
       </header>
 
       <main className='bg-[#F5F5F5]'>
-          <MainSection resolvedTasks={resolvedTasks} tickets={tickets} onCompleteTask={onCompleteTask} tasks={tasks} onAddTask={onAddTask} ></MainSection>
+          <MSection resolved={resolved} tickets={tickets} completeTask={completeTask} tasks={tasks} AddTask={AddTask} ></MSection>
       </main>
           <Footer></Footer>
           

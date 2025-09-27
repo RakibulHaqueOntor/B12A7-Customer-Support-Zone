@@ -1,6 +1,6 @@
 import React from 'react';
 
-const TaskStatus = ({tasks, onCompleteTask, resolvedTasks}) => {
+const TicketStatus = ({tasks, completeTask, resolved}) => {
     return (
         <div className=' col-span-12 md:col-span-3'>
             <div className='task-status-container mb-10'>
@@ -15,7 +15,7 @@ const TaskStatus = ({tasks, onCompleteTask, resolvedTasks}) => {
                                 <div className="card-body">
                                 <h2 className="card-title">{task.title}</h2>
                                 <div className="justify-end card-actions">
-                                    <button onClick={()=> onCompleteTask(task)} className="btn w-full bg-[#02A53B] text-white">Complete</button>
+                                    <button onClick={()=> completeTask(task)} className="btn w-full bg-[#02A53B] text-white">Complete</button>
                                 </div>
                                 </div>
                             </div>
@@ -24,14 +24,13 @@ const TaskStatus = ({tasks, onCompleteTask, resolvedTasks}) => {
 
                 </div>
             </div>
-            {/* Resolved Task */}
             <div className='resolved-task-container'>
                 <h2 className='mb-3 font-semibold text-2xl text-[#34485A]'>Resolved Task</h2>
                 <div id='resolved-task-card' className="space-y-3">
-                    {resolvedTasks.length === 0 ? (
+                    {resolved.length === 0 ? (
                         <p className='text-[#627382]'>No resolved tasks yet.</p>
                     ) : (
-                        resolvedTasks.map((task) => (
+                        resolved.map((task) => (
                         <div key={task.id} className="card bg-[#E0E7FF] card-xs shadow-sm">
                             <div className="card-body">
                             <h2 className="card-title">{task.title}</h2>
@@ -45,4 +44,4 @@ const TaskStatus = ({tasks, onCompleteTask, resolvedTasks}) => {
     );
 };
 
-export default TaskStatus;
+export default TicketStatus;

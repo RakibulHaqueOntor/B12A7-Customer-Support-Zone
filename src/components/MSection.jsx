@@ -1,12 +1,12 @@
 import React, { Suspense } from 'react';
 import Container from './Container';
 import CustomerTickets from './CustomerTickets';
-import TaskStatus from './TaskStatus';
+import TicketStatus from './TicketStatus';
 
 
 
 
-const MainSection = ({ onAddTask, tasks, onCompleteTask, tickets, resolvedTasks }) => {
+const MSection = ({ AddTask, completeTask, tasks, tickets, resolved }) => {
 
 
 
@@ -16,13 +16,13 @@ const MainSection = ({ onAddTask, tasks, onCompleteTask, tickets, resolvedTasks 
         <Container>
             <div className='grid gap-5 grid-cols-12 py-10 '>
             <Suspense fallback={<div  className='grid col-span-12 md:col-span-9 justify-center items-center'><span className="loading loading-spinner loading-xl"></span></div>}>
-                <CustomerTickets tickets={tickets} onAddTask={onAddTask}></CustomerTickets>
+                <CustomerTickets tickets={tickets} AddTask={AddTask}></CustomerTickets>
             </Suspense>
-            <TaskStatus resolvedTasks={resolvedTasks} onCompleteTask={onCompleteTask} tasks={tasks}></TaskStatus>
+            <TicketStatus resolved={resolved} completeTask={completeTask} tasks={tasks}></TicketStatus>
             </div>
         </Container>
         </>
     );
 };
 
-export default MainSection;
+export default MSection;
